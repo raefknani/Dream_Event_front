@@ -1,0 +1,12 @@
+export const roles={admin:'Administrateur',organizer:'Organisateur',participant:'Participant'};
+export const initial={
+ users:[{id:'a1',name:'Admin Dream',email:'admin@dream.test',role:'admin'},{id:'o1',name:'Sonia Ben Ali',email:'organizer@dream.test',role:'organizer'},{id:'p1',name:'Lina Mansour',email:'participant@dream.test',role:'participant'},{id:'p2',name:'Ahmed Salah',email:'ahmed@dream.test',role:'participant'}],
+ categories:['Mariage','Conférence','Anniversaire','Musique','Sport','Culture'],
+ events:[{id:'e1',title:'Mariage de Sarah & Ahmed',category:'Mariage',date:'2027-01-15',place:'Sousse',capacity:150,price:0,status:'validé',owner:'o1',description:'Une soirée inoubliable dans un cadre élégant.'},{id:'e2',title:'Conférence Business',category:'Conférence',date:'2027-01-20',place:'Tunis',capacity:80,price:0,status:'validé',owner:'o1',description:'Rencontres et échanges entre professionnels.'},{id:'e3',title:'Anniversaire de Lina',category:'Anniversaire',date:'2027-01-25',place:'Hammamet',capacity:40,price:0,status:'en attente',owner:'o1',description:'Une journée festive et conviviale.'},{id:'e4',title:'Festival des lumières',category:'Culture',date:'2027-02-08',place:'Sousse',capacity:200,price:0,status:'validé',owner:'o1',description:'Arts, musique et découvertes culturelles.'}],
+ bookings:[{id:'r1',eventId:'e1',userId:'p1',status:'confirmée'},{id:'r2',eventId:'e2',userId:'p2',status:'confirmée'}],
+ activity:['Réservation confirmée','Nouvel événement créé','Nouveau participant inscrit']
+};
+export const menus={admin:[['dashboard','Dashboard','home'],['users','Utilisateurs','users'],['events','Événements','calendar'],['validation','Validation','check'],['categories','Catégories','tag'],['stats','Statistiques','chart']],organizer:[['dashboard','Dashboard','home'],['events','Mes événements','calendar'],['create','Créer un événement','plus'],['participants','Participants','users'],['reservations','Réservations','ticket']],participant:[['dashboard','Dashboard','home'],['events','Explorer les événements','search'],['reservations','Mes réservations','calendar'],['tickets','Mes billets','ticket']]};
+export const uid=()=>globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2);
+export const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-TN',{day:'numeric',month:'long',year:'numeric'});
+export const eventIcon=c=>({Mariage:'✦',Conférence:'▤',Anniversaire:'✿',Musique:'♫',Sport:'⚽',Culture:'✧'}[c]||'✦');
